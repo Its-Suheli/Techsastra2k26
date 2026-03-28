@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>TECH SASTRA 2K26 | Cyber Invitation</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: 'Segoe UI', 'Poppins', 'Orbitron', 'Inter', monospace;
+      background: radial-gradient(circle at 20% 30%, #0a0f1a 0%, #03060c 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Animated Cyber Background */
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: 
+        linear-gradient(rgba(0, 255, 170, 0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 255, 170, 0.08) 1px, transparent 1px);
+      background-size: 45px 45px;
+      animation: gridShift 18s linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes gridShift {
+      0% { transform: translate(0, 0); }
+      100% { transform: translate(45px, 45px); }
+    }
+
+    /* Floating Particles */
+    .bg-particle {
+      position: fixed;
+      width: 2px;
+      height: 2px;
+      background: #00ffcc;
+      border-radius: 50%;
+      box-shadow: 0 0 8px #00ffcc;
+      animation: bgFloat 12s linear infinite;
+      opacity: 0.5;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    @keyframes bgFloat {
+      0% { transform: translateY(100vh) translateX(0); opacity: 0; }
+      10% { opacity: 0.6; }
+      90% { opacity: 0.6; }
+      100% { transform: translateY(-10vh) translateX(80px); opacity: 0; }
+    }
+
+    /* Glowing Orbs */
+    .glow-orb {
+      position: fixed;
+      width: 250px;
+      height: 250px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(0, 255, 170, 0.08), transparent 70%);
+      animation: orbPulse 8s ease-in-out infinite;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    @keyframes orbPulse {
+      0%, 100% { transform: scale(1); opacity: 0.3; }
+      50% { transform: scale(1.3); opacity: 0.6; }
+    }
+
+    .invitation-container {
+      max-width: 650px;
+      width: 100%;
+      animation: fadeInUp 0.7s ease-out;
+      position: relative;
+      z-index: 2;
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .invitation-card {
+      background: linear-gradient(135deg, rgba(10, 15, 26, 0.95), rgba(12, 20, 34, 0.95));
+      border-radius: 55px;
+      padding: 50px 45px;
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5), 0 0 0 2px rgba(0, 255, 170, 0.3), 0 0 45px rgba(0, 255, 170, 0.2);
+      position: relative;
+      overflow: hidden;
+      backdrop-filter: blur(8px);
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .invitation-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 35px 70px rgba(0, 0, 0, 0.6), 0 0 0 2px rgba(0, 255, 170, 0.5), 0 0 55px rgba(0, 255, 170, 0.3);
+    }
+
+    .invitation-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, #00ffcc, #ff00aa, #00ffcc);
+      animation: borderFlow 3s linear infinite;
+    }
+
+    @keyframes borderFlow {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(100%); }
+    }
+
+    /* Corner Decorations */
+    .corner-decoration {
+      position: absolute;
+      width: 60px;
+      height: 60px;
+      border: 2px solid #00ffcc;
+      filter: drop-shadow(0 0 5px #00ffcc);
+    }
+
+    .corner-tl {
+      top: 20px;
+      left: 20px;
+      border-right: none;
+      border-bottom: none;
+    }
+
+    .corner-tr {
+      top: 20px;
+      right: 20px;
+      border-left: none;
+      border-bottom: none;
+    }
+
+    .corner-bl {
+      bottom: 20px;
+      left: 20px;
+      border-right: none;
+      border-top: none;
+    }
+
+    .corner-br {
+      bottom: 20px;
+      right: 20px;
+      border-left: none;
+      border-top: none;
+    }
+
+    .header {
+      text-align: center;
+      border-bottom: 2px solid rgba(0, 255, 170, 0.4);
+      padding-bottom: 28px;
+      margin-bottom: 30px;
+    }
+
+    .header h1 {
+      font-size: 2.4rem;
+      background: linear-gradient(135deg, #00ffcc, #ff00aa);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      letter-spacing: 2px;
+    }
+
+    .header p {
+      color: #88ffcc;
+      font-size: 0.85rem;
+      margin-top: 10px;
+    }
+
+    .photo-section {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .teacher-photo {
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center 20%;
+      border: 4px solid #00ffcc;
+      box-shadow: 0 0 35px rgba(0, 255, 170, 0.6);
+      background: #1a2a2a;
+      transition: all 0.4s;
+    }
+
+    .teacher-photo:hover {
+      transform: scale(1.05);
+      border-color: #ff00aa;
+      box-shadow: 0 0 45px rgba(255, 0, 170, 0.5);
+    }
+
+    .greeting {
+      text-align: center;
+      font-size: 1.2rem;
+      color: #88ffcc;
+      margin: 18px 0 8px;
+    }
+
+    .teacher-name {
+      text-align: center;
+      font-size: 2.2rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #00ffcc, #ff00aa);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 25px;
+      word-break: break-word;
+    }
+
+    .invitation-text {
+      color: #ccffdd;
+      line-height: 1.8;
+      margin: 25px 0;
+      font-size: 1rem;
+    }
+
+    .event-details {
+      background: rgba(0, 255, 170, 0.1);
+      border-radius: 25px;
+      padding: 22px 25px;
+      margin: 28px 0;
+      border-left: 5px solid #00ffcc;
+      transition: all 0.3s;
+    }
+
+    .event-details:hover {
+      background: rgba(0, 255, 170, 0.15);
+      transform: translateX(5px);
+    }
+
+    .event-details p {
+      margin: 12px 0;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      color: #e0f2fe;
+      font-size: 1rem;
+    }
+
+    .signature-section {
+      margin-top: 40px;
+      padding-top: 28px;
+      border-top: 2px dashed #00ffcc;
+    }
+
+    .signature-label {
+      font-size: 0.95rem;
+      color: #00ffcc;
+      margin-bottom: 15px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .signature-canvas {
+      width: 100%;
+      height: 150px;
+      border: 2px solid #00ffcc;
+      border-radius: 20px;
+      background: #0a0f1a;
+      cursor: crosshair;
+      touch-action: none;
+      box-shadow: 0 0 18px rgba(0, 255, 170, 0.25);
+      transition: all 0.3s;
+    }
+
+    .signature-canvas:hover {
+      box-shadow: 0 0 28px rgba(0, 255, 170, 0.45);
+      border-color: #ff00aa;
+    }
+
+    .button-group {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      margin-top: 25px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 12px 32px;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+      font-size: 0.95rem;
+      font-family: inherit;
+    }
+
+    .btn-clear {
+      background: linear-gradient(135deg, #ff3366, #ff00aa);
+      color: white;
+      border: 1px solid #ff00aa;
+    }
+
+    .btn-download {
+      background: linear-gradient(135deg, #00ffcc, #00aa88);
+      color: #000;
+      border: 1px solid #00ffcc;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(0, 255, 170, 0.45);
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .footer-note {
+      text-align: center;
+      font-size: 0.8rem;
+      color: #88ffcc;
+      margin-top: 35px;
+      padding-top: 25px;
+      border-top: 1px solid rgba(0, 255, 170, 0.25);
+    }
+
+    .back-link {
+      text-align: center;
+      margin-top: 25px;
+    }
+
+    .back-link a {
+      color: #00ffcc;
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: 0.3s;
+    }
+
+    .back-link a:hover {
+      text-shadow: 0 0 12px #00ffcc;
+    }
+
+    @media (max-width: 550px) {
+      .invitation-card { padding: 35px 25px; }
+      .teacher-name { font-size: 1.6rem; }
+      .teacher-photo { width: 150px; height: 150px; }
+      .header h1 { font-size: 1.8rem; }
+      .btn { padding: 10px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Animated Background Elements -->
+<script>
+  // Generate floating particles
+  for(let i = 0; i < 60; i++) {
+    const particle = document.createElement('div');
+    particle.className = 'bg-particle';
+    particle.style.left = Math.random() * 100 + '%';
+    particle.style.animationDuration = 8 + Math.random() * 15 + 's';
+    particle.style.animationDelay = Math.random() * 12 + 's';
+    particle.style.width = 2 + Math.random() * 4 + 'px';
+    particle.style.height = particle.style.width;
+    document.body.appendChild(particle);
+  }
+  
+  // Add glowing orbs
+  const orbPositions = [[10, 15], [85, 20], [15, 80], [88, 85]];
+  orbPositions.forEach((pos, idx) => {
+    const orb = document.createElement('div');
+    orb.className = 'glow-orb';
+    orb.style.top = pos[0] + '%';
+    orb.style.left = pos[1] + '%';
+    orb.style.animationDelay = idx * 2 + 's';
+    document.body.appendChild(orb);
+  });
+</script>
+
+<div class="invitation-container">
+  <div class="invitation-card">
+    <div class="corner-decoration corner-tl"></div>
+    <div class="corner-decoration corner-tr"></div>
+    <div class="corner-decoration corner-bl"></div>
+    <div class="corner-decoration corner-br"></div>
+    
+    <div class="header">
+      <h1>TECH SASTRA 2K26</h1>
+      <p>Department of Computer Applications | Aditya Degree & PG College</p>
+    </div>
+
+    <div class="photo-section">
+      <img id="teacherImg" class="teacher-photo" alt="Teacher Photo">
+    </div>
+
+    <div class="greeting">⟡ Respected, ⟡</div>
+    <div id="teacherName" class="teacher-name"></div>
+
+    <div class="invitation-text">
+      <p>It is our immense pleasure to cordially invite you to grace the occasion of <strong style="color:#00ffcc">TECH SASTRA 2K26</strong>, the Annual Technical & Cultural Fest organized by the Department of Computer Applications.</p>
+      
+      <div class="event-details">
+        <p>📅 <strong>Date:</strong> March 30, 2026</p>
+        <p>⏰ <strong>Time:</strong> 9:00 AM onwards</p>
+        <p>📍 <strong>Venue:</strong> Lakshmi Kalyana Mandapam, Vepagunta, Visakhapatnam</p>
+      </div>
+      
+      <p>Your esteemed presence will inspire and motivate the young minds. We look forward to welcoming you to this grand celebration of technology, innovation, and cyber culture.</p>
+    </div>
+
+    <div class="signature-section">
+      <div class="signature-label">
+        ✍️ DIGITAL SIGNATURE (Sign to mark your presence)
+      </div>
+      <canvas id="signatureCanvas" class="signature-canvas" width="500" height="150"></canvas>
+      <div class="button-group">
+        <button class="btn btn-clear" onclick="clearSignature()">🗑️ Clear Signature</button>
+        <button class="btn btn-download" onclick="downloadInvitation()">💾 Download Invitation</button>
+      </div>
+    </div>
+
+    <div class="footer-note">
+      <p>✦ Your presence will make this event memorable! ✦</p>
+    </div>
+  </div>
+  <div class="back-link">
+    <a href="#" onclick="window.close(); return false;">← Close Window</a>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script>
+  const urlParams = new URLSearchParams(window.location.search);
+  const teacherName = decodeURIComponent(urlParams.get('name') || 'Guest');
+  const teacherImage = decodeURIComponent(urlParams.get('img') || '');
+
+  document.getElementById('teacherName').textContent = teacherName;
+  const imgElement = document.getElementById('teacherImg');
+  imgElement.src = teacherImage;
+  imgElement.onerror = function() {
+    this.src = 'https://res.cloudinary.com/dzxj3jhtj/image/upload/v1774625574/krishna_priya_xobm2k.jpg';
+  };
+
+  const canvas = document.getElementById('signatureCanvas');
+  let ctx = null;
+  let drawing = false;
+  let lastX = 0, lastY = 0;
+
+  function resizeCanvas() {
+    const width = canvas.clientWidth;
+    canvas.width = width;
+    canvas.height = 150;
+    ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#0a0f1a';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.strokeStyle = '#00ffcc';
+    ctx.lineWidth = 2.5;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+  }
+
+  function getCoordinates(e) {
+    const rect = canvas.getBoundingClientRect();
+    const scaleX = canvas.width / rect.width;
+    const scaleY = canvas.height / rect.height;
+    let clientX, clientY;
+    
+    if (e.touches) {
+      clientX = e.touches[0].clientX;
+      clientY = e.touches[0].clientY;
+    } else {
+      clientX = e.clientX;
+      clientY = e.clientY;
+    }
+    
+    let x = (clientX - rect.left) * scaleX;
+    let y = (clientY - rect.top) * scaleY;
+    x = Math.max(0, Math.min(canvas.width, x));
+    y = Math.max(0, Math.min(canvas.height, y));
+    return { x, y };
+  }
+
+  function startDraw(e) {
+    drawing = true;
+    const { x, y } = getCoordinates(e);
+    lastX = x;
+    lastY = y;
+    ctx.beginPath();
+    ctx.moveTo(x, y);
+    e.preventDefault();
+  }
+
+  function draw(e) {
+    if (!drawing) return;
+    const { x, y } = getCoordinates(e);
+    ctx.lineTo(x, y);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(x, y);
+    lastX = x;
+    lastY = y;
+    e.preventDefault();
+  }
+
+  function stopDraw() {
+    drawing = false;
+  }
+
+  window.clearSignature = function() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = '#0a0f1a';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+  };
+
+  window.downloadInvitation = function() {
+    html2canvas(document.querySelector('.invitation-card'), {
+      scale: 2.5,
+      backgroundColor: null,
+      logging: false
+    }).then(capturedCanvas => {
+      const link = document.createElement('a');
+      link.download = `invitation_${teacherName.replace(/\s/g, '_')}.png`;
+      link.href = capturedCanvas.toDataURL();
+      link.click();
+    }).catch(err => {
+      console.error('Error:', err);
+      alert('Unable to capture invitation. Please try again.');
+    });
+  };
+
+  setTimeout(() => {
+    resizeCanvas();
+    canvas.addEventListener('mousedown', startDraw);
+    canvas.addEventListener('mousemove', draw);
+    canvas.addEventListener('mouseup', stopDraw);
+    canvas.addEventListener('mouseleave', stopDraw);
+    canvas.addEventListener('touchstart', startDraw);
+    canvas.addEventListener('touchmove', draw);
+    canvas.addEventListener('touchend', stopDraw);
+  }, 100);
+
+  window.addEventListener('resize', () => {
+    const oldSignature = canvas.toDataURL();
+    resizeCanvas();
+    const img = new Image();
+    img.onload = () => { ctx.drawImage(img, 0, 0); };
+    img.src = oldSignature;
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>TECH SASTRA 2K26 | Cyberpunk Invitation Portal</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: 'Segoe UI', 'Poppins', 'Orbitron', 'Inter', monospace;
+      position: relative;
+      overflow-x: hidden;
+      color: #00ffcc;
+    }
+
+    /* ========== CYBERPUNK ANIMATED BACKGROUND ========== */
+    .cyber-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -2;
+      background: radial-gradient(circle at 20% 30%, #0a0f1a 0%, #03060c 100%);
+      overflow: hidden;
+    }
+
+    .neon-grid {
+      position: absolute;
+      width: 200%;
+      height: 200%;
+      top: -50%;
+      left: -50%;
+      background-image: 
+        linear-gradient(rgba(0, 255, 170, 0.15) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 255, 170, 0.15) 1px, transparent 1px);
+      background-size: 50px 50px;
+      animation: gridMove 20s linear infinite;
+    }
+
+    @keyframes gridMove {
+      0% { transform: translate(0, 0) rotate(0deg); }
+      100% { transform: translate(80px, 80px) rotate(2deg); }
+    }
+
+    .scan-line {
+      position: absolute;
+      width: 100%;
+      height: 8px;
+      background: linear-gradient(90deg, transparent, #00ffcc, #00ff99, transparent);
+      animation: scan 8s linear infinite;
+      filter: blur(3px);
+    }
+
+    @keyframes scan {
+      0% { top: -10%; opacity: 0; }
+      50% { opacity: 1; }
+      100% { top: 110%; opacity: 0; }
+    }
+
+    .cyber-particle {
+      position: absolute;
+      width: 3px;
+      height: 3px;
+      background: #00ffcc;
+      border-radius: 50%;
+      box-shadow: 0 0 10px #00ffcc;
+      animation: floatParticle 15s linear infinite;
+      opacity: 0.6;
+    }
+
+    @keyframes floatParticle {
+      0% { transform: translateY(100vh) translateX(0); opacity: 0; }
+      10% { opacity: 0.8; }
+      90% { opacity: 0.8; }
+      100% { transform: translateY(-10vh) translateX(100px); opacity: 0; }
+    }
+
+    .neon-pulse {
+      position: absolute;
+      width: 300px;
+      height: 300px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(0, 255, 170, 0.1), transparent 70%);
+      animation: pulse 6s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 0.3; }
+      50% { transform: scale(1.5); opacity: 0.6; }
+    }
+
+    .glow-line {
+      position: absolute;
+      width: 100%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #00ffcc, #ff00aa, #00ffcc, transparent);
+      animation: lineGlow 4s linear infinite;
+    }
+
+    @keyframes lineGlow {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(100%); }
+    }
+
+    .container {
+      position: relative;
+      z-index: 2;
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 60px 20px 50px;
+      background: rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(15px);
+      border-radius: 60px;
+      margin-bottom: 40px;
+      border: 1px solid rgba(0, 255, 170, 0.5);
+      animation: borderGlow 2s infinite alternate;
+      box-shadow: 0 0 30px rgba(0, 255, 170, 0.2);
+    }
+
+    @keyframes borderGlow {
+      0% { box-shadow: 0 0 10px rgba(0, 255, 170, 0.3); border-color: rgba(0, 255, 170, 0.4); }
+      100% { box-shadow: 0 0 40px rgba(0, 255, 170, 0.8); border-color: rgba(0, 255, 170, 1); }
+    }
+
+    .top-text {
+      letter-spacing: 5px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: #00ffcc;
+      text-transform: uppercase;
+      text-shadow: 0 0 10px #00ffcc;
+    }
+
+    .main-title {
+      font-size: 5rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #00ffcc, #ff00aa, #00ff99);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin: 20px 0;
+      text-shadow: 0 0 8px rgba(0, 255, 170, 0.3);
+      letter-spacing: 3px;
+      animation: titlePulse 3s infinite;
+    }
+
+    @keyframes titlePulse {
+      0%, 100% { filter: drop-shadow(0 0 3px #00ffcc); }
+      50% { filter: drop-shadow(0 0 10px #ff00aa); }
+    }
+
+    .sub {
+      font-size: 1.2rem;
+      color: #ccffdd;
+      font-weight: 400;
+    }
+
+    .date-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 15px;
+      padding: 12px 32px;
+      border: 2px solid #00ffcc;
+      border-radius: 60px;
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(10px);
+      font-weight: 600;
+      margin-top: 25px;
+      font-size: 1.1rem;
+      box-shadow: 0 0 20px rgba(0, 255, 170, 0.3);
+    }
+
+    .quick-links {
+      display: flex;
+      justify-content: center;
+      gap: 25px;
+      margin: 40px 0;
+      flex-wrap: wrap;
+    }
+
+    .link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 28px;
+      background: linear-gradient(135deg, rgba(0, 255, 170, 0.2), rgba(255, 0, 170, 0.2));
+      border: 1px solid #00ffcc;
+      border-radius: 50px;
+      color: #00ffcc;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s;
+      backdrop-filter: blur(5px);
+    }
+
+    .link-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 0 25px #00ffcc;
+      border-color: #ff00aa;
+    }
+
+    .section-title {
+      font-size: 2.5rem;
+      text-align: center;
+      margin: 60px 0 40px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: #00ffcc;
+      text-shadow: 0 0 15px #00ffcc;
+    }
+
+    .section-title:after {
+      content: '';
+      display: block;
+      width: 100px;
+      height: 3px;
+      background: linear-gradient(90deg, #00ffcc, #ff00aa, transparent);
+      margin: 15px auto 0;
+      border-radius: 3px;
+    }
+
+    .chief-card {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 50px;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(12px);
+      border-radius: 50px;
+      padding: 45px 55px;
+      border: 1px solid #00ffcc;
+      box-shadow: 0 0 30px rgba(0, 255, 170, 0.2);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .chief-card:hover {
+      transform: scale(1.01);
+      box-shadow: 0 0 45px rgba(0, 255, 170, 0.4);
+    }
+
+    .chief-card img {
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center 20%;
+      border: 3px solid #00ffcc;
+      box-shadow: 0 0 30px #00ffcc;
+    }
+
+    .chief-info h3 {
+      font-size: 2rem;
+      color: #fff;
+      margin-bottom: 12px;
+    }
+
+    .designation, .desc {
+      color: #ccffdd;
+      line-height: 1.6;
+    }
+
+    .events {
+      display: flex;
+      justify-content: center;
+      gap: 50px;
+      flex-wrap: wrap;
+      margin: 40px 0;
+    }
+
+    .event-card {
+      width: 380px;
+      padding: 40px 35px;
+      border-radius: 100px 60px 100px 60px;
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(12px);
+      transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+      text-align: center;
+      border: 1px solid #00ffcc;
+    }
+
+    .event-card:hover {
+      transform: scale(1.03) translateY(-8px);
+      border-color: #ff00aa;
+      box-shadow: 0 0 45px #ff00aa;
+    }
+
+    .event-card.green { border-top: 4px solid #00ffcc; }
+    .event-card.orange { border-top: 4px solid #ff00aa; }
+
+    .event-card h2 {
+      margin-bottom: 25px;
+      font-size: 2rem;
+      color: #00ffcc;
+    }
+
+    .event-card ul {
+      list-style: none;
+    }
+
+    .event-card li {
+      padding: 12px 0;
+      border-bottom: 1px dashed rgba(0, 255, 170, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      color: #e0f2fe;
+      font-size: 1.05rem;
+    }
+
+    .event-card li:before {
+      content: "▷";
+      color: #00ffcc;
+      font-size: 1.2rem;
+    }
+
+    .venue-section {
+      background: rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(10px);
+      border-radius: 50px;
+      padding: 40px;
+      margin: 50px 0;
+      border: 1px solid #00ffcc;
+      text-align: center;
+      transition: all 0.3s;
+    }
+
+    .venue-section:hover {
+      box-shadow: 0 0 40px rgba(0, 255, 170, 0.3);
+    }
+
+    .venue-section h3 {
+      font-size: 2rem;
+      margin-bottom: 20px;
+      color: #00ffcc;
+    }
+
+    .venue-section p {
+      margin-bottom: 25px;
+      line-height: 1.8;
+      color: #ccffdd;
+    }
+
+    .map-link {
+      display: inline-block;
+      padding: 14px 35px;
+      background: linear-gradient(135deg, #00ffcc, #ff00aa);
+      color: #000;
+      text-decoration: none;
+      border-radius: 50px;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .map-link:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 25px #00ffcc;
+    }
+
+    .staff-section {
+      text-align: center;
+      margin: 60px 0;
+    }
+
+    #search {
+      padding: 15px 30px;
+      width: 400px;
+      border-radius: 60px;
+      border: 2px solid #00ffcc;
+      background: rgba(0, 0, 0, 0.8);
+      color: #00ffcc;
+      font-size: 1rem;
+      margin-bottom: 50px;
+      outline: none;
+      transition: all 0.3s;
+    }
+
+    #search:focus {
+      box-shadow: 0 0 25px #00ffcc;
+      border-color: #ff00aa;
+    }
+
+    .staff-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 35px;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: rgba(0, 0, 0, 0.8);
+      backdrop-filter: blur(8px);
+      padding: 25px 20px;
+      border-radius: 30px;
+      border: 1px solid #00ffcc;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+      text-align: center;
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+      border-color: #ff00aa;
+      box-shadow: 0 25px 40px rgba(0, 255, 170, 0.4);
+    }
+
+    .card img {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+      object-position: center 20%;
+      border-radius: 25px;
+      border: 3px solid #00ffcc;
+      margin-bottom: 18px;
+      transition: all 0.3s;
+    }
+
+    .card:hover img {
+      border-color: #ff00aa;
+      transform: scale(1.02);
+    }
+
+    .card h4 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #00ffcc;
+    }
+
+    footer {
+      text-align: center;
+      padding: 45px 20px 35px;
+      font-size: 0.85rem;
+      border-top: 1px solid #00ffcc;
+      margin-top: 60px;
+      color: #88ffcc;
+    }
+
+    @media (max-width: 680px) {
+      .main-title { font-size: 2.5rem; }
+      .section-title { font-size: 1.8rem; }
+      .event-card { width: 300px; }
+      .chief-card img { width: 150px; height: 150px; }
+      .chief-card { padding: 30px; }
+      .card img { height: 220px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="cyber-bg">
+  <div class="neon-grid"></div>
+  <div class="scan-line"></div>
+  <div class="glow-line" style="top: 20%;"></div>
+  <div class="glow-line" style="top: 60%; animation-delay: 2s;"></div>
+  <div class="glow-line" style="top: 80%; animation-delay: 1s;"></div>
+  <div class="neon-pulse" style="top: 10%; left: 10%;"></div>
+  <div class="neon-pulse" style="bottom: 10%; right: 10%; animation-delay: 3s;"></div>
+</div>
+
+<script>
+  for(let i = 0; i < 100; i++) {
+    const particle = document.createElement('div');
+    particle.className = 'cyber-particle';
+    particle.style.left = Math.random() * 100 + '%';
+    particle.style.animationDuration = 8 + Math.random() * 18 + 's';
+    particle.style.animationDelay = Math.random() * 12 + 's';
+    particle.style.width = 2 + Math.random() * 5 + 'px';
+    particle.style.height = particle.style.width;
+    document.querySelector('.cyber-bg').appendChild(particle);
+  }
+</script>
+
+<div class="container">
+  <section class="hero">
+    <p class="top-text">⟡ DEPARTMENT OF COMPUTER APPLICATIONS ⟡</p>
+    <h1 class="main-title">TECH SASTRA 2K26</h1>
+    <p class="sub">Annual Technical & Cultural Fest | Innovation · Excellence · Cyber Celebration</p>
+    <div class="date-box">
+      <span>📅</span> March 30, 2026 | <span>📍</span> Vepagunta, Visakhapatnam
+    </div>
+  </section>
+
+  <div class="quick-links">
+    <a href="https://whatsapp.com/channel/0029VbCkEypF6sn45lXHLa3N" target="_blank" class="link-btn">📱 WhatsApp Channel</a>
+    <a href="https://sanjaysri12.github.io/Event-Registration/#contact" target="_blank" class="link-btn">🎯 Event Registration</a>
+  </div>
+
+  <section>
+    <h2 class="section-title">✦ CHIEF GUEST </h2>
+    <div class="chief-card">
+      <img src="https://res.cloudinary.com/dzxj3jhtj/image/upload/v1774633578/chief_guest_okupzk.jpg" alt="Chief Guest">
+      <div class="chief-info">
+        <h3>Prof. D. Lalitha Bhaskari</h3>
+        <p class="designation">Professor, Dept. of Computer Science and Systems Engineering<br>Andhra University College of Engineering (A)</p>
+        <p class="desc">🎓 IQAC Coordinator (since 2017) | Computer Vision & Data Science Expert | 9 Ph.D. scholars guided</p>
+      </div>
+    </div>
+  </section>
+
+  <h2 class="section-title">✦ EVENT SPECTRUM </h2>
+  <div class="events">
+    <div class="event-card green">
+      <h2> TECH EVENTS</h2>
+      <ul>
+        <li>Quiz Championship</li>
+        <li>Instant App Development</li>
+        <li>Mr & Ms Coder</li>
+        <li>IoT Model Presentation</li>
+        <li>Tech Treasure Hunt</li>
+      </ul>
+    </div>
+    <div class="event-card orange">
+      <h2> NON-TECH EVENTS</h2>
+      <ul>
+        <li>Blindfold Drawing</li>
+        <li>Whisper Challenge</li>
+        <li>Memory Cups Game</li>
+        <li>Say Color Not The Word</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="venue-section">
+    <h3>📍 EVENT VENUE</h3>
+    <p>Lakshmi Kalyana Mandapam<br>Q698+9MV, BRTS Road, Ravi Nagar, Naidu Thota, Vepagunta,<br>Visakhapatnam, Andhra Pradesh 530047</p>
+    <a href="https://maps.google.com/?q=Lakshmi+Kalyana+Mandapam+Vepagunta+Visakhapatnam" target="_blank" class="map-link">🗺️ Open in Google Maps</a>
+  </div>
+
+  <div class="staff-section">
+    <h2 class="section-title">📜 OFFICIAL INVITEES · FACULTY & STAFF </h2>
+    <input type="text" id="search" placeholder="🔍 Search">
+    <div id="staffContainer" class="staff-grid"></div>
+    <p style="margin-top: 30px; font-size: 0.95rem; opacity: 0.9; color: #00ffcc;">✦ Click on any staff member to open personalized invitation with digital signature ✦</p>
+  </div>
+
+  <footer>
+   <pre><p>🏛️ Aditya Degree & PG College   |   NAAC 'A' Grade   | Affiliated to Andhra University<br>
+  📧 dept.mca@aditya.edu   |    📞 Faculty Coordinators: K. Venkatesh & M. Radha</p></pre>
+  </footer>
+</div>
+
+<script>
+  const staff = [
+    { name: "NH Satish Kumar", image: "https://res.cloudinary.com/dzxj3jhtj/image/upload/v1774625643/principal_tqodaz.jpg" },
+    { name: "T Akhil", image: "https://res.cloudinary.com/dzxj3jhtj/image/upload/v1774625663/vice_principal_mddkgj.jpg" },
+    { name: "T Venkata Lakshmi", image: "https://res.cloudinary.com/dzxj3jhtj/image/upload/v1774625657/t_venkat_laksmi_wedxly.jpg" },
+    { name: "K Bhavana Sravanthi", image: "https://res.cloudinary.com/dzxj3jhtj/image/upload/v1774625631/k_bhavana_sravanthi_iitbnx.jpg" },
+    { name: "K Janardhan Rao", image: "https://res.cloudinary.com/dzxj3jhtj/image/upload/v1774625611/k_janardhan_rao_yzj1f7.jpg" },
+    { name: "B Sudha Konda", image: "https://res.cloudinary.com/dzxj3jhtj/image/upload/v1774625570/b_sudha_konda_bqjkdz.jpg" },
+    { name: "K Shobha Angel", image: "https://res.cloudinary.com/dzxj3jhtj/image/upload/v1774625573/k_shoba_angel_tyo4k9.jpg" },
+    { name: "B Pushpanjali Behera", image: "https://res.cloudinary.com/dzxj3jhtj/image/upload/v1774625556/b_pushpanjali_zqo1cl.jpg" },
+    { name: "P Purnima", image: "https://res.cloudinary.com/dzxj3jhtj/image/upload/v1774625627/p_purnima_u3qwc9.jpg" },
+    { name: "T Vanitha", image: "https://res.cloudinary.com/dzxj3jhtj/image/upload/v1774625656/t_vanitha_tip2zo.jpg" },
+    { name: "M Swapnalatha", image: "https://res.cloudinary.com/dzxj3jhtj/image/upload/v1774625595/m_swapnalatha_hbzmpv.jpg" },
+    { name: "M Radha", image: "https://res.cloudinary.com/dzxj3jhtj/image/upload/v1774625593/m_radha_p81xig.jpg" },
+    { name: "P Himabindu", image: "https://res.cloudinary.com/dzxj3jhtj/image/upload/v1774625614/p_himabindhu_wtl4az.jpg" },
+    { name: "Shaheera Sultana", image: "https://res.cloudinary.com/dzxj3jhtj/image/upload/v1774625645/shaheera_sultana_jytzc1.jpg" },
+    { name: "K Jagadeeswara Rao", image: "https://res.cloudinary.com/dzxj3jhtj/image/upload/v1774625607/k_jagadeeswara_rao_mdwop1.jpg" },
+    { name: "B Hemalatha", image: "https://res.cloudinary.com/dzxj3jhtj/image/upload/v1774625561/b_hemalatha_ktvxlu.jpg" },
+    { name: "M Yamini", image: "https://res.cloudinary.com/dzxj3jhtj/image/upload/v1774625604/m_yamini_bizatl.jpg" },
+    { name: "K Likhith Venkat Vinay", image: "https://res.cloudinary.com/dzxj3jhtj/image/upload/v1774625627/k_likith_venkat_vinay_q7npua.jpg" },
+    { name: "B S L Prasanna", image: "https://res.cloudinary.com/dzxj3jhtj/image/upload/v1774625571/bsl_prasanna_dtgvtl.jpg" },
+    { name: "P Renuka Priya", image: "https://res.cloudinary.com/dzxj3jhtj/image/upload/v1774625630/p_renuka_priya_um9xeu.jpg" },
+    { name: "S Srinu", image: "https://res.cloudinary.com/dzxj3jhtj/image/upload/v1774625642/s_srinu_f9rr45.jpg" },
+    { name: "G Venkatesh", image: "https://res.cloudinary.com/dzxj3jhtj/image/upload/v1774625587/g_venkatesh_t9q0bk.jpg" },
+    { name: "K Venkatesh", image: "https://res.cloudinary.com/dzxj3jhtj/image/upload/v1774625574/k_venkatesh_eav9lm.jpg" },
+    { name: "B Jhansi", image: "https://res.cloudinary.com/dzxj3jhtj/image/upload/v1774625563/b_jhansi_vzt7ba.jpg" },
+    { name: "K V K Manjari", image: "https://res.cloudinary.com/dzxj3jhtj/image/upload/v1774625571/k_v_k_manjiri_pxu38b.jpg" },
+    { name: "K S R Ch Murthy", image: "https://res.cloudinary.com/dzxj3jhtj/image/upload/v1774625575/ksr_murthy_sir_p7cnie.jpg" },
+    { name: "V Srinivas", image: "https://res.cloudinary.com/dzxj3jhtj/image/upload/v1774625647/srinivas_sir_-_Copy_qkfv3k.jpg" },
+    { name: "G Sindhu", image: "https://res.cloudinary.com/dzxj3jhtj/image/upload/v1774625587/g_sindhu_ddnvxb.jpg" },
+    { name: "P Sandhya Rani", image: "https://res.cloudinary.com/dzxj3jhtj/image/upload/v1774625633/p_sandhya_rani_zlljvu.jpg" },
+    { name: "P Daivakrupamani", image: "https://res.cloudinary.com/dzxj3jhtj/image/upload/v1774625607/p_daivakrupamani_pgodjw.jpg" },
+    { name: "R Vidya", image: "https://res.cloudinary.com/dzxj3jhtj/image/upload/v1774670964/IMG-20260326-WA0025_abckta.jpg" },
+    { name: "V Prasad", image: "https://res.cloudinary.com/dzxj3jhtj/image/upload/v1774625661/v_prasad_afurnw.jpg" },
+    { name: "P R Sowbhagya", image: "https://res.cloudinary.com/dzxj3jhtj/image/upload/v1774625629/p_r_sowbhagya_gva5g6.jpg" },
+    { name: "J Ashritha", image: "https://res.cloudinary.com/dzxj3jhtj/image/upload/v1774625598/j_ashritha_ahy5mm.jpg" },
+    { name: "A V S Haritha Srivani", image: "https://res.cloudinary.com/dzxj3jhtj/image/upload/v1774625569/a_v_s_haritha_srivani_-_Copy_phttyu.jpg" },
+    { name: "S Diva Krupa", image: "https://res.cloudinary.com/dzxj3jhtj/image/upload/v1774625584/diva_krupamani_rcdkjj.jpg" },
+    { name: "S Dhana Lakshmi", image: "https://res.cloudinary.com/dzxj3jhtj/image/upload/v1774625638/s_dhana_lakshmi_w6fqfv.jpg" },
+    { name: "P Krishna Priya", image: "https://res.cloudinary.com/dzxj3jhtj/image/upload/v1774625574/krishna_priya_xobm2k.jpg" },
+    { name: "V Lavanya", image: "https://res.cloudinary.com/dzxj3jhtj/image/upload/v1774625658/v_lavanya_g76mdq.jpg" },
+    { name: "K Niharika", image: "https://res.cloudinary.com/dzxj3jhtj/image/upload/v1774625553/k_niharika_vpfbr5.jpg" },
+    { name: "L Ramya", image: "https://res.cloudinary.com/dzxj3jhtj/image/upload/v1774625579/l_ramya_khg4nt.jpg" },
+    { name: "B Sesha Ratnam", image: "https://res.cloudinary.com/dzxj3jhtj/image/upload/v1774625569/b_sesha_ratnam_dhga4z.jpg" },
+    { name: "P Nagi Reddy", image: "https://res.cloudinary.com/dzxj3jhtj/image/upload/v1774625619/p_nagi_reddy_kicwfz.jpg" },
+    { name: "Ch Ramalingachary", image: "https://res.cloudinary.com/dzxj3jhtj/image/upload/v1774625584/ch_ramalingachary_ubfzdm.jpg" },
+    { name: "K Satyanarayana Murthy", image: "https://res.cloudinary.com/dzxj3jhtj/image/upload/v1774625570/k_satyanarayana_murthy_uvnemr.jpg" },
+    { name: "J Venu", image: "https://res.cloudinary.com/dzxj3jhtj/image/upload/v1774625603/j_venu_yhor86.jpg" },
+    { name: "B Kamala Devi", image: "https://res.cloudinary.com/dzxj3jhtj/image/upload/v1774626819/b_kamala_devi_gx1did.jpg" },
+    { name: "K Nirmala", image: "https://res.cloudinary.com/dzxj3jhtj/image/upload/v1774625563/k_nirmala_cecwm4.jpg" },
+    { name: "K Varun Kumar", image: "https://res.cloudinary.com/dzxj3jhtj/image/upload/v1774625571/k_varun_kumar_pqjdsm.jpg" },
+    { name: "M Krishna Rao", image: "https://res.cloudinary.com/dzxj3jhtj/image/upload/v1774625584/m_krishna_rao_sak4ze.jpg" },
+    { name: "D V S Surya Rao", image: "https://res.cloudinary.com/dzxj3jhtj/image/upload/v1774625600/d_v_s_surya_rao_cvxiyu.jpg"},
+    { name: "M Leela Mahalakshmi", image: "https://res.cloudinary.com/dzxj3jhtj/image/upload/v1774625596/m_leela_mahalakshmi_luofn5.jpg"},
+    { name: "D Ganesh Kumar", image: "https://res.cloudinary.com/dzxj3jhtj/image/upload/v1774625581/d_ganesh_kumar_rdlav8.jpg"},
+    { name: "M Sudha Rani", image: "https://res.cloudinary.com/dzxj3jhtj/image/upload/v1774625649/sudha_rani_nhaocv.jpg"},
+    { name: "M Naidu Babu", image: "https://res.cloudinary.com/dzxj3jhtj/image/upload/v1774625623/p_naidu_babu_qwgbyi.jpg"},
+    { name: "E Sridhar", image: "https://res.cloudinary.com/dzxj3jhtj/image/upload/v1774625599/e_sridhar_hlxaxy.jpg" },
+    { name: "D Venkata Rao", image: "https://res.cloudinary.com/dzxj3jhtj/image/upload/v1774626820/d_venkata_rao_fsmhkp.jpg" },
+    { name: "P Krishna Kumari", image: "https://res.cloudinary.com/dzxj3jhtj/image/upload/v1774670069/IMG-20260326-WA0055_gwkdqr.jpg" },
+    { name: "S Kumari", image: "https://res.cloudinary.com/dzxj3jhtj/image/upload/v1774670135/IMG-20260326-WA0048_napnsj.jpg" },
+    { name: "M Narasimha Murthy", image: "https://res.cloudinary.com/dzxj3jhtj/image/upload/v1774670660/IMG-20260326-WA0046_1_mrgnf0.jpg" },
+    { name: "D S N Reddy", image: "https://res.cloudinary.com/dzxj3jhtj/image/upload/v1774670660/IMG-20260328-WA0004_tqt9v6.jpg" },
+    { name: "P Mutyala Rao", image: "https://res.cloudinary.com/dzxj3jhtj/image/upload/v1774670660/IMG-20260326-WA0052_yfbizy.jpg" }
+  ];
+
+  const container = document.getElementById("staffContainer");
+  const searchBox = document.getElementById("search");
+
+  function renderStaff(data) {
+    container.innerHTML = "";
+    data.forEach(person => {
+      const card = document.createElement("div");
+      card.className = "card";
+      card.innerHTML = `<img src="${person.image}" onerror="this.src='https://res.cloudinary.com/dzxj3jhtj/image/upload/v1774625574/krishna_priya_xobm2k.jpg'" alt="${person.name}"><h4>${person.name}</h4>`;
+      card.onclick = () => openInvitationPage(person);
+      container.appendChild(card);
+    });
+  }
+
+  function openInvitationPage(person) {
+    const url = `invite.html?name=${encodeURIComponent(person.name)}&img=${encodeURIComponent(person.image)}`;
+    window.open(url, '_blank');
+  }
+
+  searchBox.addEventListener("input", (e) => {
+    const term = e.target.value.toLowerCase();
+    const filtered = staff.filter(p => p.name.toLowerCase().includes(term));
+    renderStaff(filtered);
+  });
+
+  renderStaff(staff);
+</script>
+</body>
+</html>
