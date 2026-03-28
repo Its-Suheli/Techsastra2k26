@@ -375,6 +375,68 @@
       margin: 60px 0;
     }
 
+    /* Special Leaders Section Styles */
+    .leaders-section {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 40px;
+      margin-bottom: 50px;
+    }
+
+    .leader-card {
+      background: rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(12px);
+      border-radius: 45px;
+      padding: 30px 35px;
+      width: 350px;
+      text-align: center;
+      border: 2px solid #ff00aa;
+      transition: all 0.4s ease;
+      box-shadow: 0 0 25px rgba(255, 0, 170, 0.3);
+    }
+
+    .leader-card:hover {
+      transform: translateY(-12px);
+      border-color: #00ffcc;
+      box-shadow: 0 0 45px rgba(0, 255, 170, 0.5);
+    }
+
+    .leader-card img {
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center 20%;
+      border: 3px solid #ff00aa;
+      margin-bottom: 20px;
+      transition: 0.3s;
+    }
+
+    .leader-card:hover img {
+      border-color: #00ffcc;
+      transform: scale(1.02);
+    }
+
+    .leader-card h3 {
+      font-size: 1.8rem;
+      color: #00ffcc;
+      margin-bottom: 10px;
+    }
+
+    .leader-card .designation {
+      font-size: 1.1rem;
+      color: #ffaaee;
+      margin-bottom: 12px;
+      letter-spacing: 1px;
+    }
+
+    .leader-card .desc-text {
+      color: #bbffdd;
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+
     #search {
       padding: 15px 30px;
       width: 400px;
@@ -456,6 +518,10 @@
       .chief-card img { width: 150px; height: 150px; }
       .chief-card { padding: 30px; }
       .card img { height: 220px; }
+      .leader-card { width: 280px; padding: 20px; }
+      .leader-card img { width: 140px; height: 140px; }
+      .leader-card h3 { font-size: 1.4rem; }
+      #search { width: 280px; }
     }
   </style>
 </head>
@@ -542,7 +608,24 @@
 
   <div class="staff-section">
     <h2 class="section-title">📜 OFFICIAL INVITEES · FACULTY & STAFF </h2>
-    <input type="text" id="search" placeholder="🔍 Search">
+    
+    <!-- Special Leaders Section: Principal and Vice Principal -->
+    <div class="leaders-section">
+      <div class="leader-card">
+        <img src="https://res.cloudinary.com/dzxj3jhtj/image/upload/v1774672884/IMG-20260328-WA0006_wgipgs.jpg" alt="NH Satish Kumar">
+        <h3>NH Satish Kumar</h3>
+        <div class="designation">🎓 Principal</div>
+        <p class="desc-text">Visionary leader with 25+ years in academia, driving excellence in higher education. Committed to fostering innovation, research culture, and holistic student development.</p>
+      </div>
+      <div class="leader-card">
+        <img src="https://res.cloudinary.com/dzxj3jhtj/image/upload/v1774625663/vice_principal_mddkgj.jpg" alt="T Akhil">
+        <h3>T Akhil</h3>
+        <div class="designation">⚡ Vice Principal</div>
+        <p class="desc-text">Dynamic academician specializing in cutting-edge curriculum development. Passionate about bridging industry-academia gap and empowering future technocrats.</p>
+      </div>
+    </div>
+    
+    <input type="text" id="search" placeholder="🔍 Search Faculty & Staff">
     <div id="staffContainer" class="staff-grid"></div>
     <p style="margin-top: 30px; font-size: 0.95rem; opacity: 0.9; color: #00ffcc;">✦ Click on any staff member to open personalized invitation with digital signature ✦</p>
   </div>
